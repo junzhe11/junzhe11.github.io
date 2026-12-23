@@ -87,21 +87,28 @@
         <section class="guestbook reveal" aria-labelledby="guestbook-title">
           <span class="label" lang="en">GUESTBOOK</span>
           <h2 id="guestbook-title">访客留言板</h2>
-          <p id="storage-note">留言仅保存在当前浏览器中，不会发送给我。想让我看到的话，欢迎用邮箱或 QQ 联系。</p>
-          <!-- 用 HTML 约束长度，脚本另行检查纯空格等输入。没有后端，也不提交到网络。 -->
-          <noscript><p>请启用 JavaScript 后使用本地留言板，或直接通过邮箱和 QQ 联系我。</p></noscript>
-          <form id="message-form" aria-describedby="storage-note" novalidate>
+          <p id="storage-note">昵称和留言会向所有访客公开。请别留下手机号、住址等私人信息。</p>
+          <!-- 访客确认公开提交后，脚本才会发送昵称和留言。 -->
+          <noscript><p>请启用 JavaScript 后使用公开留言板，或直接通过邮箱和 QQ 联系我。</p></noscript>
+          <form id="message-form" method="post" aria-describedby="storage-note" novalidate>
             <label for="nickname">昵称</label>
             <input type="text" id="nickname" name="nickname" maxlength="20" autocomplete="nickname" required placeholder="怎么称呼你？">
             <label for="message">留言内容</label>
             <textarea id="message" name="message" rows="4" maxlength="300" required placeholder="写下你想说的话……"></textarea>
             <div class="form-bottom">
               <span id="character-count">0 / 300</span>
-              <button type="submit" disabled>提交留言 <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+              <button type="submit" disabled>公开留言 <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
             </div>
             <p id="message-status" role="status"></p>
           </form>
-          <ol class="messages" aria-label="本地留言，按时间倒序"></ol>
+          <p id="wall-state" role="status"></p>
+          <ol class="messages" aria-label="公开留言，按时间倒序"></ol>
+          <button type="button" class="text-link" id="wall-more" hidden>查看更多留言</button>
+          <details id="local-history" hidden>
+            <summary class="text-link">此浏览器里的旧留言（仅自己可见）</summary>
+            <p>旧留言没有上传。想公开哪条，请复制到上方，确认后再提交。</p>
+            <ol class="messages" aria-label="仅保存在本机的旧留言"></ol>
+          </details>
         </section>
       </div>
     </div>
