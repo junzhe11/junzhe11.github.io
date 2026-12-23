@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="写给未来自己的一封信，关于我想成为的工程师、还在学习的事，以及想对自己说的四个字。">
+  <title>写给未来 · 行则将至 | 张益硕</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <script src="main.js" defer></script>
+  <script src="music.js" defer></script>
+  <script src="gallery.js" defer></script>
+  <script src="message.js" defer></script>
+  <script src="navigation.js" defer></script>
+</head>
+<body class="future-page" id="top">
+  <!-- 五个独立页面共用同一组相对链接。aria-current 同时用于高亮和读屏提示。 -->
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="张益硕，返回首页">
+      <span class="mountain" aria-hidden="true"></span>ZYS
+    </a>
+    <nav class="navigation" id="navigation" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="about.html">关于我</a>
+      <a href="journey.html">成长足迹</a>
+      <a href="life.html">热爱与生活</a>
+      <a href="future.html" aria-current="page">写给未来</a>
+    </nav>
+    <button class="music-toggle ring" type="button" aria-label="播放《行则将至》" aria-pressed="false">
+      <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    </button>
+    <button class="menu-toggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="navigation">
+      <svg class="glyph menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+      <svg class="glyph close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+    </button>
+  </header>
+
+  <!-- 每页只有这一个音源。页眉按钮和生活页播放器控制同一个 audio。 -->
+  <audio id="music" preload="auto" loop>
+    <source src="xing-ze-jiang-zhi.wav" type="audio/wav">
+    你的浏览器不支持音频元素，可以<a href="xing-ze-jiang-zhi.wav">打开原曲</a>。
+  </audio>
+  <p class="music-notice" role="status"></p>
+
+  <main tabindex="-1">
+    <!-- 章节封面用独立图层承载照片和遮罩，滚动时只移动照片。 -->
+    <section class="hero chapter-hero" aria-labelledby="chapter-title">
+      <img class="cover-image" src="future.jpg" alt="湖边的路绕过山坡，远处是积雪的山峰" fetchpriority="high">
+      <div class="tint" aria-hidden="true"></div>
+      <div class="chapter-title">
+        <p class="english" lang="en">TO MY FUTURE SELF</p>
+        <h1 id="chapter-title">写给未来的自己</h1>
+      </div>
+    </section>
+
+    <article class="letter reveal" aria-labelledby="chapter-title">
+      <p>现在的我，还在学习怎样成为一个更有能力的人。</p>
+      <p>我希望在剩下的大学时光里，能够扎实地学好专业知识，提高自己的科学素养，也学会更好地与人相处。</p>
+      <p>将来，我想成为一名工程师。<br>我想把一门技术学扎实，能靠自己的本事解决实际问题。</p>
+      <p>我知道自己有时会犹豫，也会因为想得太多而迟迟不敢做出决定。如果有一天你又拿不定主意，希望你还记得我今天写给你的这四个字。</p>
+      <hr>
+      <p class="last-words reveal">坚定向前。</p>
+    </article>
+
+    <div class="correspondence">
+      <div class="wrap contact-layout">
+        <section class="contact reveal" aria-labelledby="contact-title">
+          <span class="label" lang="en">CONTACT</span>
+          <h2 id="contact-title">和我联系</h2>
+          <address>
+            <dl>
+              <dt>邮箱</dt>
+              <dd><a href="mailto:15517505000@163.com">15517505000@163.com <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg></a></dd>
+              <dt>QQ</dt>
+              <dd>
+                <button type="button" id="copy-qq" title="复制 QQ 号" aria-label="复制 QQ 号 2779667391">
+                  <span>2779667391</span><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8zM4 16H3V3h12v1"/></svg>
+                </button>
+              </dd>
+            </dl>
+          </address>
+          <p id="copy-result" role="status"></p>
+          <input type="text" id="manual-qq" aria-label="手动复制 QQ 号" readonly hidden>
+        </section>
+
+        <section class="guestbook reveal" aria-labelledby="guestbook-title">
+          <span class="label" lang="en">GUESTBOOK</span>
+          <h2 id="guestbook-title">访客留言板</h2>
+          <p id="storage-note">留言仅保存在当前浏览器中，不会发送给我。想让我看到的话，欢迎用邮箱或 QQ 联系。</p>
+          <!-- 用 HTML 约束长度，脚本另行检查纯空格等输入。没有后端，也不提交到网络。 -->
+          <noscript><p>请启用 JavaScript 后使用本地留言板，或直接通过邮箱和 QQ 联系我。</p></noscript>
+          <form id="message-form" aria-describedby="storage-note" novalidate>
+            <label for="nickname">昵称</label>
+            <input type="text" id="nickname" name="nickname" maxlength="20" autocomplete="nickname" required placeholder="怎么称呼你？">
+            <label for="message">留言内容</label>
+            <textarea id="message" name="message" rows="4" maxlength="300" required placeholder="写下你想说的话……"></textarea>
+            <div class="form-bottom">
+              <span id="character-count">0 / 300</span>
+              <button type="submit" disabled>提交留言 <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+            </div>
+            <p id="message-status" role="status"></p>
+          </form>
+          <ol class="messages" aria-label="本地留言，按时间倒序"></ol>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span lang="en">© 2026 Zhang Yishuo</span>
+    <a class="next-link" href="index.html">返回首页 <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <a href="#top">回到顶部 <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></a>
+  </footer>
+</body>
+</html>

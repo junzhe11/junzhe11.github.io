@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="你好，我是郑州大学测控技术与仪器专业的张益硕。路虽远，行则将至。">
+  <title>行则将至 · My Journey | 张益硕</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <script src="main.js" defer></script>
+  <script src="music.js" defer></script>
+  <script src="gallery.js" defer></script>
+  <script src="message.js" defer></script>
+  <script src="navigation.js" defer></script>
+</head>
+<body class="index-page" id="top">
+  <!-- 五个独立页面共用同一组相对链接。aria-current 同时用于高亮和读屏提示。 -->
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="张益硕，返回首页">
+      <span class="mountain" aria-hidden="true"></span>ZYS
+    </a>
+    <nav class="navigation" id="navigation" aria-label="主导航">
+      <a href="index.html" aria-current="page">首页</a>
+      <a href="about.html">关于我</a>
+      <a href="journey.html">成长足迹</a>
+      <a href="life.html">热爱与生活</a>
+      <a href="future.html">写给未来</a>
+    </nav>
+    <button class="music-toggle ring" type="button" aria-label="播放《行则将至》" aria-pressed="false">
+      <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    </button>
+    <button class="menu-toggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="navigation">
+      <svg class="glyph menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+      <svg class="glyph close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+    </button>
+  </header>
+
+  <!-- 每页只有这一个音源。页眉按钮和生活页播放器控制同一个 audio。 -->
+  <audio id="music" preload="auto" loop>
+    <source src="xing-ze-jiang-zhi.wav" type="audio/wav">
+    你的浏览器不支持音频元素，可以<a href="xing-ze-jiang-zhi.wav">打开原曲</a>。
+  </audio>
+  <p class="music-notice" role="status"></p>
+
+  <main tabindex="-1">
+    <!-- 首页沿用参考稿的三层风景。picture 会根据视口选择第一张照片的横版或竖版。 -->
+    <section class="hero home-hero" data-slide="0" aria-label="张益硕个人主页">
+      <picture class="scene on">
+        <source media="(max-width: 600px)" srcset="home-mobile.jpg">
+        <!-- 与播放器封面使用相同的候选图，手机不必再读取桌面横图。 -->
+        <img src="home.jpg" alt="公路通向蓝天与雪山" loading="lazy" fetchpriority="high">
+      </picture>
+      <img class="scene" src="journey.jpg" alt="晨雾中层叠的蓝色山岭" aria-hidden="true">
+      <img class="scene" src="future.jpg" alt="雪山下的湖泊与公路" aria-hidden="true">
+      <div class="tint" aria-hidden="true"></div>
+
+      <div class="home-center">
+        <p class="english" lang="en">ZHANG YISHUO</p>
+        <h1 class="name">张益硕</h1>
+        <p class="school">郑州大学<span aria-hidden="true">·</span>测控技术与仪器</p>
+        <p class="motto"><span>路虽远，行则将至。</span></p>
+      </div>
+
+      <div class="cover-foot">
+        <div class="counter" aria-hidden="true">
+          <b>01</b><span class="progress"><i></i></span><span class="total">03</span>
+        </div>
+        <a class="explore" href="#introduction">
+          <span>探索我的故事</span><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5V21M5 14l7 7 7-7"/></svg>
+        </a>
+        <div class="scene-controls">
+          <button type="button" class="ring" data-step="-1" aria-label="上一张风景"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" class="ring" data-step="1" aria-label="下一张风景"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <span class="visually-hidden" role="status"></span>
+    </section>
+
+    <!-- 锚点先带读者进入简介，文字和右侧风景图都可以打开独立的关于我页面。 -->
+    <section class="intro reveal" id="introduction" aria-labelledby="hello">
+      <article>
+        <span class="label" lang="en">ABOUT ME</span>
+        <h2 id="hello">初次见面，我是益硕。</h2>
+        <p>我来自河南郑州，现在是郑州大学物理学院的大三学生。小时候喜欢科学和历史，读了测控以后，慢慢对自动化控制和硬件仪器着了迷。</p>
+        <a href="about.html" class="text-link">更多关于我 <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></a>
+      </article>
+      <a class="framed intro-picture" href="about.html" aria-label="看风景，了解更多关于我的故事">
+        <img src="future.jpg" alt="雪山下的蓝色湖泊" width="2400" height="1500">
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span lang="en">© 2026 Zhang Yishuo</span>
+    <a href="#top">回到顶部 <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></a>
+  </footer>
+</body>
+</html>

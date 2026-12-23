@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从郑州到郑大。我的性格、专业学习、兴趣方向，以及数学建模与物理实验竞赛的经历。">
+  <title>关于我 · 行则将至 | 张益硕</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <script src="main.js" defer></script>
+  <script src="music.js" defer></script>
+  <script src="gallery.js" defer></script>
+  <script src="message.js" defer></script>
+  <script src="navigation.js" defer></script>
+</head>
+<body class="about-page" id="top">
+  <!-- 五个独立页面共用同一组相对链接。aria-current 同时用于高亮和读屏提示。 -->
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="张益硕，返回首页">
+      <span class="mountain" aria-hidden="true"></span>ZYS
+    </a>
+    <nav class="navigation" id="navigation" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="about.html" aria-current="page">关于我</a>
+      <a href="journey.html">成长足迹</a>
+      <a href="life.html">热爱与生活</a>
+      <a href="future.html">写给未来</a>
+    </nav>
+    <button class="music-toggle ring" type="button" aria-label="播放《行则将至》" aria-pressed="false">
+      <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    </button>
+    <button class="menu-toggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="navigation">
+      <svg class="glyph menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+      <svg class="glyph close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+    </button>
+  </header>
+
+  <!-- 每页只有这一个音源。页眉按钮和生活页播放器控制同一个 audio。 -->
+  <audio id="music" preload="auto" loop>
+    <source src="xing-ze-jiang-zhi.wav" type="audio/wav">
+    你的浏览器不支持音频元素，可以<a href="xing-ze-jiang-zhi.wav">打开原曲</a>。
+  </audio>
+  <p class="music-notice" role="status"></p>
+
+  <main tabindex="-1">
+    <!-- 章节封面用独立图层承载照片和遮罩，滚动时只移动照片。 -->
+    <section class="hero chapter-hero" aria-labelledby="chapter-title">
+      <img class="cover-image" src="autumn.jpg" alt="郑州大学校园里，蓝天映着金黄的银杏叶" fetchpriority="high">
+      <div class="tint" aria-hidden="true"></div>
+      <div class="chapter-title">
+        <p class="english" lang="en">ABOUT ME</p>
+        <h1 id="chapter-title">关于我</h1>
+      </div>
+    </section>
+
+    <section class="profile wrap split" aria-labelledby="profile-title">
+      <article class="prose reveal">
+        <span class="label" lang="en">ZHANG YISHUO</span>
+        <h2 id="profile-title">从郑州，到郑大。</h2>
+        <p>你好，我是张益硕。2005 年，我出生在河南郑州。现在我在郑州大学物理学院读大三，学的是测控技术与仪器。</p>
+        <p>我性格随和，待人热情，自认还有点幽默，喜欢和朋友开开玩笑。看到别人遇到难处，我常会想，换作是我会是什么心情？能帮得上忙的时候，我也乐意搭把手。</p>
+        <p>我有时比较敏感，做决定前会想得很多，想来想去反而拿不定主意。这一点，我还在慢慢改。</p>
+      </article>
+
+      <!-- 表格只承载有对应关系的资料。th 标明每一行的含义，整页分栏交给 CSS。 -->
+      <table class="facts reveal">
+        <caption>基本信息</caption>
+        <tbody>
+          <tr><th scope="row">姓名</th><td>张益硕 · <span lang="en">Zhang Yishuo</span></td></tr>
+          <tr><th scope="row">性别</th><td>男</td></tr>
+          <tr><th scope="row">出生年份</th><td>2005 年</td></tr>
+          <tr><th scope="row">家乡</th><td>河南郑州</td></tr>
+          <tr><th scope="row">学校</th><td>郑州大学</td></tr>
+          <tr><th scope="row">学院</th><td>物理学院</td></tr>
+          <tr><th scope="row">专业</th><td>测控技术与仪器</td></tr>
+          <tr><th scope="row">年级</th><td>大三</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="learning" aria-labelledby="learning-title">
+      <div class="wrap split">
+        <figure class="framed reveal">
+          <img src="ginkgo.jpg" width="3226" height="2159" loading="lazy" alt="阳光穿过校园里一排金黄的银杏树">
+        </figure>
+        <article class="prose reveal">
+          <span class="label" lang="en">MY STUDIES</span>
+          <h2 id="learning-title">我在学些什么</h2>
+          <p>我从小就对科学和历史感兴趣。读了测控以后，我越来越想弄明白仪器怎样测量、系统怎样响应。<strong>自动化控制</strong>和<strong>硬件仪器</strong>是我想继续学下去的两个方向。</p>
+          <h3>专业能力</h3>
+          <ul class="skills">
+            <li>
+              <h4>动手实践</h4>
+              <p>我能用电烙铁焊接电路，也接触过数控机床、STM32 和 FPGA。</p>
+            </li>
+            <li>
+              <h4>编程语言</h4>
+              <p>我掌握了 C 语言、Verilog 和 MATLAB，了解一些 Python。</p>
+            </li>
+            <li>
+              <h4>常用软件</h4>
+              <p>我在学习中会用到 MATLAB、VS Code 和 Keil 5。</p>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="awards wrap" aria-labelledby="honors-title">
+      <div class="reveal">
+        <span class="label" lang="en">HONORS</span>
+        <h2 id="honors-title">获奖经历</h2>
+      </div>
+      <!-- 照片与奖项分开说明。第二张是学院对参赛作品的表彰，原文件保持不变。 -->
+      <div class="award-pair">
+        <figure class="reveal">
+          <a class="photo-link certificate" href="modeling.png" data-caption="数学建模竞赛 H 奖 · 原图 250 × 194 像素" aria-label="放大数学建模竞赛证书">
+            <img class="small-certificate" src="modeling.png" alt="美国大学生数学建模竞赛 H 奖证书" width="250" height="194" loading="lazy">
+            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6v8m-4-4h8m2 6 5 5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg>
+          </a>
+          <figcaption>
+            <h3>美国大学生数学建模竞赛</h3>
+            <p>我和队友一起获得了 H 奖（<span lang="en">Honorable Mention</span>）。</p>
+          </figcaption>
+        </figure>
+        <figure class="reveal">
+          <a class="photo-link certificate" href="physics.jpg" data-caption="郑州大学物理学院 · 启光科创奖荣誉证书" aria-label="放大启光科创奖荣誉证书">
+            <img class="upside-down" src="physics.jpg" alt="郑州大学物理学院为物理实验竞赛作品颁发的启光科创奖证书" width="1920" height="1080" loading="lazy">
+            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6v8m-4-4h8m2 6 5 5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg>
+          </a>
+          <figcaption>
+            <h3>全国大学生物理实验竞赛</h3>
+            <p>我和队友获得了国家级一等奖。这里展示的是郑州大学物理学院为参赛作品颁发的“启光科创奖”证书。</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <!-- 原生对话框会把键盘焦点留在大图内，关闭后回到刚才的图片链接。 -->
+  <dialog class="lightbox" aria-label="图片查看器">
+    <div class="lightbox-bar">
+      <span class="image-count"></span>
+      <button type="button" class="zoom-toggle" aria-label="放大图片" aria-pressed="false">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6v8m-4-4h8m2 6 5 5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg><span>放大</span>
+      </button>
+      <button type="button" class="close-lightbox" aria-label="关闭大图"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div class="lightbox-stage">
+      <button type="button" class="ring previous" aria-label="上一张"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="image-window"></div>
+      <button type="button" class="ring next" aria-label="下一张"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <p class="image-caption" aria-live="polite"></p>
+  </dialog>
+
+  <footer class="site-footer">
+    <span lang="en">© 2026 Zhang Yishuo</span>
+    <a class="next-link" href="journey.html">成长足迹 <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <a href="#top">回到顶部 <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></a>
+  </footer>
+</body>
+</html>

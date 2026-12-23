@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从童年的好奇心到郑大的校园，记下我的求学经历，还有和同学们一起度过的那个暑假。">
+  <title>成长足迹 · 行则将至 | 张益硕</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <script src="main.js" defer></script>
+  <script src="music.js" defer></script>
+  <script src="gallery.js" defer></script>
+  <script src="message.js" defer></script>
+  <script src="navigation.js" defer></script>
+</head>
+<body class="journey-page" id="top">
+  <!-- 五个独立页面共用同一组相对链接。aria-current 同时用于高亮和读屏提示。 -->
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="张益硕，返回首页">
+      <span class="mountain" aria-hidden="true"></span>ZYS
+    </a>
+    <nav class="navigation" id="navigation" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="about.html">关于我</a>
+      <a href="journey.html" aria-current="page">成长足迹</a>
+      <a href="life.html">热爱与生活</a>
+      <a href="future.html">写给未来</a>
+    </nav>
+    <button class="music-toggle ring" type="button" aria-label="播放《行则将至》" aria-pressed="false">
+      <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    </button>
+    <button class="menu-toggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="navigation">
+      <svg class="glyph menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+      <svg class="glyph close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+    </button>
+  </header>
+
+  <!-- 每页只有这一个音源。页眉按钮和生活页播放器控制同一个 audio。 -->
+  <audio id="music" preload="auto" loop>
+    <source src="xing-ze-jiang-zhi.wav" type="audio/wav">
+    你的浏览器不支持音频元素，可以<a href="xing-ze-jiang-zhi.wav">打开原曲</a>。
+  </audio>
+  <p class="music-notice" role="status"></p>
+
+  <main tabindex="-1">
+    <!-- 章节封面用独立图层承载照片和遮罩，滚动时只移动照片。 -->
+    <section class="hero chapter-hero" aria-labelledby="chapter-title">
+      <img class="cover-image" src="journey.jpg" alt="雾气中的群山一层层延伸向远方" fetchpriority="high">
+      <div class="tint" aria-hidden="true"></div>
+      <div class="chapter-title">
+        <p class="english" lang="en">MY JOURNEY</p>
+        <h1 id="chapter-title">成长足迹</h1>
+      </div>
+    </section>
+
+    <!-- 有序列表表示五段经历的先后。竖线和圆点只是装饰，文字本身可以独立阅读。 -->
+    <section class="timeline wrap" aria-label="我的成长时间轴">
+      <div class="timeline-track" aria-hidden="true"><span></span></div>
+      <ol>
+        <li class="milestone">
+          <article class="memory reveal">
+            <p class="stage">童年</p>
+            <h2>好奇心的开始</h2>
+            <p>我的童年是在家人的关爱里度过的。小时候，我对两类问题特别好奇。一类是眼前的东西为什么会这样，另一类是很久以前的人怎么生活。后来才发现，我喜欢的正是科学和历史。</p>
+          </article>
+        </li>
+        <li class="milestone">
+          <article class="memory reveal">
+            <p class="stage">中学</p>
+            <h2>六年的时光</h2>
+            <p>初中三年，高中三年。那时候，日子是按一学期一学期算的。等到考入郑州大学，回头看才发现，六年的时间就这样过去了。我还在熟悉的郑州，却要开始一段全新的生活了。</p>
+          </article>
+        </li>
+        <li class="milestone">
+          <article class="memory reveal">
+            <p class="stage">大学</p>
+            <h2>走出课本</h2>
+            <p>到了郑大，我读的是测控技术与仪器。看懂电路图是一回事，拿起电烙铁，把元件焊在一起，又是另一回事。</p>
+            <p>慢慢地我发现，动手做一次、跟同学聊一聊，都能学到课本以外的东西。原来生活里处处是学问。</p>
+          </article>
+          <figure class="memory-picture framed reveal">
+            <img src="buildings.jpg" width="1706" height="1280" loading="lazy" alt="郑大校园里的一排排红砖楼">
+            <figcaption>从高处望向校园</figcaption>
+          </figure>
+        </li>
+        <li class="milestone summer" id="summer">
+          <article class="memory reveal">
+            <p class="stage">那个夏天</p>
+            <h2>最难忘的大学记忆</h2>
+            <p>如果要选一段经历来讲我的大学生活，我想先说说和同学们一起留在学校的那个暑假。</p>
+          <p>我们一起学习，也会抽出时间结伴去旅行。我记得大家埋头学习的样子，也记得放下手头的事、一起出去玩的快乐。</p>
+            <blockquote>现在回想起来，最让我怀念的，是这两件事里都有同一群人。</blockquote>
+          </article>
+          <figure class="memory-picture framed reveal">
+            <button type="button" class="video-cover" aria-label="播放视频《在郑大的日子》，约 30 秒" aria-haspopup="dialog" aria-controls="campus-video" disabled>
+              <img src="valley.jpg" width="1706" height="1280" loading="lazy" alt="云下的山谷和远处的蓝色山脊">
+              <span class="video-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linejoin="round"><path d="M6 4.5v15L19 12z"/></svg>
+              </span>
+            </button>
+            <noscript><a class="video-file" href="campus-life.mp4">播放《在郑大的日子》</a></noscript>
+            <figcaption class="video-caption">
+              <span>在郑大的日子 <time datetime="PT29.8S">00:30</time></span>
+              旅行相册里的远山
+            </figcaption>
+          </figure>
+        </li>
+        <li class="milestone">
+          <article class="memory reveal">
+            <p class="stage">现在</p>
+            <h2>继续前行</h2>
+            <p>现在我读大三。对自动化控制和硬件仪器了解得越多，越觉得还有很多东西要学。我想多动手，把学过的知识真正用起来，也学着更清楚地表达自己的想法。</p>
+            <a class="text-link" href="life.html#album">翻翻我的相册 <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+          </article>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 窗口随成长页正文一起进出。点击封面后才给 video 设置片源。 -->
+    <dialog id="campus-video" aria-label="在郑大的日子">
+      <button type="button" class="close-video" aria-label="关闭视频">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+      <video controls playsinline muted preload="none" data-src="campus-life.mp4" aria-label="在郑大的日子，无声短片"></video>
+      <p role="status"></p>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <span lang="en">© 2026 Zhang Yishuo</span>
+    <a class="next-link" href="life.html">热爱与生活 <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <a href="#top">回到顶部 <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></a>
+  </footer>
+</body>
+</html>

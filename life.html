@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="课本之外的时间，我喜欢看电影、听音乐、看足球。这里还有我的校园、旅行和生活相册。">
+  <title>热爱与生活 · 行则将至 | 张益硕</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <script src="main.js" defer></script>
+  <script src="music.js" defer></script>
+  <script src="gallery.js" defer></script>
+  <script src="message.js" defer></script>
+  <script src="navigation.js" defer></script>
+</head>
+<body class="life-page" id="top">
+  <!-- 五个独立页面共用同一组相对链接。aria-current 同时用于高亮和读屏提示。 -->
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="张益硕，返回首页">
+      <span class="mountain" aria-hidden="true"></span>ZYS
+    </a>
+    <nav class="navigation" id="navigation" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="about.html">关于我</a>
+      <a href="journey.html">成长足迹</a>
+      <a href="life.html" aria-current="page">热爱与生活</a>
+      <a href="future.html">写给未来</a>
+    </nav>
+    <button class="music-toggle ring" type="button" aria-label="播放《行则将至》" aria-pressed="false">
+      <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    </button>
+    <button class="menu-toggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="navigation">
+      <svg class="glyph menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+      <svg class="glyph close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+    </button>
+  </header>
+
+  <!-- 每页只有这一个音源。页眉按钮和生活页播放器控制同一个 audio。 -->
+  <audio id="music" preload="auto" loop>
+    <source src="xing-ze-jiang-zhi.wav" type="audio/wav">
+    你的浏览器不支持音频元素，可以<a href="xing-ze-jiang-zhi.wav">打开原曲</a>。
+  </audio>
+  <p class="music-notice" role="status"></p>
+
+  <main tabindex="-1">
+    <!-- 章节封面用独立图层承载照片和遮罩，滚动时只移动照片。 -->
+    <section class="hero chapter-hero" aria-labelledby="chapter-title">
+      <img class="cover-image" src="dusk.jpg" alt="傍晚，橘色天光下远山的轮廓" fetchpriority="high">
+      <div class="tint" aria-hidden="true"></div>
+      <div class="chapter-title">
+        <p class="english" lang="en">LIFE &amp; PASSIONS</p>
+        <h1 id="chapter-title">热爱与生活</h1>
+      </div>
+    </section>
+
+    <article class="film wrap split" aria-labelledby="film-title">
+      <figure class="cinema-photo reveal">
+        <img src="forest.jpg" width="1706" height="1280" alt="旅行途中，树梢后的山峰隐在云里">
+      </figure>
+      <div class="prose reveal">
+        <span class="label" lang="en">CINEMA</span>
+        <h2 id="film-title">我喜欢的电影</h2>
+        <p>说起最喜欢的电影，我会选<em>《指环王》系列</em>。那些辽阔的山谷和连绵的山脉当然好看，可我最惦记的，还是弗罗多和山姆。</p>
+        <p>两个人一路上也会争执，也有走不动的时候。每次看到山姆愿意陪着朋友再走一段，我都会很受触动。</p>
+      </div>
+    </article>
+
+    <section class="music-section" id="player" aria-labelledby="track-title">
+      <div class="wrap player-layout reveal">
+        <div class="album-cover" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 600px)" srcset="home-mobile.jpg">
+            <img src="home.jpg" width="2400" height="1600" alt="" loading="lazy">
+          </picture>
+          <span class="mountain"></span>
+        </div>
+        <div class="player">
+          <span class="label" lang="en">MUSIC</span>
+          <h2 id="track-title">《行则将至》</h2>
+          <p>平时我爱听流行音乐。这一段旋律，留给陪我走到这里的你。</p>
+          <noscript><a href="xing-ze-jiang-zhi.wav">打开音乐文件</a></noscript>
+
+          <!-- 两个 range 分别对应音频的 currentTime 和 volume，键盘方向键也能微调。 -->
+          <div class="seek-row">
+            <span id="current-time">0:00</span>
+            <input id="seek" type="range" aria-label="播放进度" min="0" max="1" value="0" step="0.1" disabled>
+            <span id="total-time">–:––</span>
+          </div>
+          <div class="player-controls">
+            <button type="button" id="play" aria-label="播放《行则将至》" aria-pressed="false">
+              <svg class="glyph play-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>
+              <svg class="glyph pause-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+            </button>
+            <button type="button" id="loop" aria-label="单曲循环" aria-pressed="true">
+              <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 2 4 4-4 4M18 6H7a5 5 0 0 0-5 5v2m8 9-4-4 4-4m-4 4h11a5 5 0 0 0 5-5v-2"/></svg><span>循环</span>
+            </button>
+            <button type="button" id="mute" aria-label="静音" aria-pressed="false">
+              <svg class="glyph volume-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+              <svg class="glyph muted-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM17 10l5 5m0-5-5 5"/></svg>
+            </button>
+            <input type="range" aria-label="音量" id="volume" min="0" max="1" step="0.01" value="0.8">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="album wrap" id="album" aria-labelledby="album-title">
+      <div class="album-header reveal">
+        <div>
+          <span class="label" lang="en">IN PHOTOS</span>
+          <h2 id="album-title">生活相册</h2>
+          <p>我最喜欢的颜色是蓝色，最喜欢的运动是足球。相册里有晴空和远山，也有聚餐和看球的片刻。</p>
+        </div>
+        <div class="filters" role="group" aria-label="按主题浏览相册">
+          <button type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-filter="campus" aria-pressed="false">校园</button>
+          <button type="button" data-filter="travel" aria-pressed="false">旅行</button>
+          <button type="button" data-filter="daily" aria-pressed="false">日常</button>
+        </div>
+      </div>
+
+      <!-- 图片尺寸给浏览器预留正确比例。即使 JavaScript 关闭，图片链接仍能打开原图。 -->
+      <div class="gallery reveal">
+        <figure data-group="campus">
+          <a class="photo-link" href="ginkgo.jpg" data-caption="银杏树下" aria-label="放大查看银杏树下">
+            <img src="ginkgo.jpg" alt="阳光把成排的银杏叶照成金色" width="3226" height="2159" loading="lazy">
+          </a>
+          <figcaption><span>01</span>银杏树下</figcaption>
+        </figure>
+        <figure data-group="travel">
+          <a class="photo-link" href="sunbeam.jpg" data-caption="云间的一束光" aria-label="放大查看云间的一束光">
+            <img src="sunbeam.jpg" alt="光从云缝里落到深绿色的山林上" width="1280" height="1706" loading="lazy">
+          </a>
+          <figcaption><span>02</span>云间的一束光</figcaption>
+        </figure>
+        <figure data-group="campus">
+          <a class="photo-link" href="buildings.jpg" data-caption="校园一角" aria-label="放大查看校园一角">
+            <img src="buildings.jpg" alt="隔着栏杆俯看红砖楼群" width="1706" height="1280" loading="lazy">
+          </a>
+          <figcaption><span>03</span>校园一角</figcaption>
+        </figure>
+        <figure data-group="travel">
+          <a class="photo-link" href="dusk.jpg" data-caption="暮色渐深" aria-label="放大查看暮色渐深">
+            <img src="dusk.jpg" alt="晚霞下远处的山与城镇" width="1706" height="1280" loading="lazy">
+          </a>
+          <figcaption><span>04</span>暮色渐深</figcaption>
+        </figure>
+        <figure data-group="travel">
+          <a class="photo-link" href="valley.jpg" data-caption="远山的蓝" aria-label="放大查看远山的蓝">
+            <img src="valley.jpg" alt="白云下蜿蜒起伏的蓝色山脊" width="1706" height="1280" loading="lazy">
+          </a>
+          <figcaption><span>05</span>远山的蓝</figcaption>
+        </figure>
+        <figure data-group="daily">
+          <a class="photo-link" href="dinner.jpg" data-caption="围坐一桌" aria-label="放大查看围坐一桌">
+            <img src="dinner.jpg" alt="一桌热菜和插着弯吸管的饮料" width="1080" height="1919" loading="lazy">
+          </a>
+          <figcaption><span>06</span>围坐一桌</figcaption>
+        </figure>
+        <figure data-group="travel">
+          <a class="photo-link" href="cloud-path.jpg" data-caption="云雾里的山路" aria-label="放大查看云雾里的山路">
+            <img src="cloud-path.jpg" alt="云雾缭绕的山巅，栈道沿着岩壁延伸" width="1706" height="1280" loading="lazy">
+          </a>
+          <figcaption><span>07</span>云雾里的山路</figcaption>
+        </figure>
+        <figure data-group="campus">
+          <a class="photo-link" href="sun.jpg" data-caption="楼宇间的落日" aria-label="放大查看楼宇间的落日">
+            <img src="sun.jpg" alt="夕阳落向校园外的城市天际线" width="1706" height="1280" loading="lazy">
+          </a>
+          <figcaption><span>08</span>楼宇间的落日</figcaption>
+        </figure>
+        <figure data-group="travel">
+          <a class="photo-link" href="summit.jpg" data-caption="山顶之上" aria-label="放大查看山顶之上">
+            <img src="summit.jpg" alt="蓝天白云之间，游人沿石阶走向山顶的金殿" width="1280" height="1706" loading="lazy">
+          </a>
+          <figcaption><span>09</span>山顶之上</figcaption>
+        </figure>
+        <figure data-group="campus">
+          <a class="photo-link" href="autumn.jpg" data-caption="秋日晴空" aria-label="放大查看秋日晴空">
+            <img src="autumn.jpg" alt="蓝天下向上伸展的金黄色树枝" width="3226" height="2142" loading="lazy">
+          </a>
+          <figcaption><span>10</span>秋日晴空</figcaption>
+        </figure>
+        <figure data-group="daily">
+          <a class="photo-link" href="football.jpg" data-caption="看球时刻" aria-label="放大查看看球时刻">
+            <img src="football.jpg" alt="足球比赛转播截图，镜头切到了场边的教练席" width="2800" height="1264" loading="lazy">
+          </a>
+          <figcaption><span>11</span>看球时刻</figcaption>
+        </figure>
+        <figure data-group="travel">
+          <a class="photo-link" href="forest.jpg" data-caption="山林深处" aria-label="放大查看山林深处">
+            <img src="forest.jpg" alt="光落在山坡的树梢上，远处是裸露的岩壁" width="1706" height="1280" loading="lazy">
+          </a>
+          <figcaption><span>12</span>山林深处</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <!-- 原生对话框会把键盘焦点留在大图内，关闭后回到刚才的图片链接。 -->
+  <dialog class="lightbox" aria-label="图片查看器">
+    <div class="lightbox-bar">
+      <span class="image-count"></span>
+      <button type="button" class="zoom-toggle" aria-label="放大图片" aria-pressed="false">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6v8m-4-4h8m2 6 5 5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg><span>放大</span>
+      </button>
+      <button type="button" class="close-lightbox" aria-label="关闭大图"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div class="lightbox-stage">
+      <button type="button" class="ring previous" aria-label="上一张"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="image-window"></div>
+      <button type="button" class="ring next" aria-label="下一张"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <p class="image-caption" aria-live="polite"></p>
+  </dialog>
+
+  <footer class="site-footer">
+    <span lang="en">© 2026 Zhang Yishuo</span>
+    <a class="next-link" href="future.html">写给未来 <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <a href="#top">回到顶部 <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></a>
+  </footer>
+</body>
+</html>
