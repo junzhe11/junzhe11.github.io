@@ -8,10 +8,13 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="visitors.css">
   <script src="main.js" defer></script>
   <script src="music.js" defer></script>
   <script src="gallery.js" defer></script>
   <script src="message.js" defer></script>
+  <script src="journey-api.js" defer></script>
+  <script src="visitors.js" defer></script>
   <script src="navigation.js" defer></script>
 </head>
 <body class="life-page" id="top">
@@ -219,6 +222,22 @@
     <span lang="en">© 2026 Zhang Yishuo</span>
     <a class="next-link" href="future.html">写给未来 <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
     <a href="#top">回到顶部 <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></a>
+    <div class="visit-strip">
+      <p class="visit-totals" hidden>
+        <small>累计访客 <b data-count="uv">—</b></small>
+        <small>累计浏览 <b data-count="pv">—</b></small>
+        <small>当前在线 <b data-count="online">—</b></small>
+      </p>
+      <button type="button" class="visit-info" aria-expanded="false" aria-controls="visit-privacy" hidden>统计说明</button>
+      <a href="admin.html" data-native target="_blank" rel="noopener noreferrer" aria-label="管理后台（新标签页打开）">管理后台
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+      </a>
+      <div class="visit-privacy" id="visit-privacy" hidden>
+        <p>访客按浏览器中的随机标识去重估算，换设备或清除浏览器数据可能重复计数。在线指近 5 分钟内有活动的浏览器。统计仅记录访问的页面、时间和设备类别，不关联留言。</p>
+        <label><input type="checkbox"> 不统计此浏览器的后续访问</label>
+        <p class="visit-choice" role="status"></p>
+      </div>
+    </div>
   </footer>
 </body>
 </html>

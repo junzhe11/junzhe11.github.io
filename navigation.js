@@ -24,6 +24,8 @@
     if (document.querySelector("#message-form")) app.initMessageBoard(signal);
     if (document.querySelector("#player")) app.initMusicControls(signal);
     app.initEffects(signal);
+    // 首载和成功切换正文各挂载一次。页内锚点、相册操作不会重新计数。
+    app.initStats?.(current, signal);
   }
 
   mount();

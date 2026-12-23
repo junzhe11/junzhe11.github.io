@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://yecpoqnqdpctdncdjvlj.supabase.co; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>网站管理 · 行则将至</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="admin.css">
+  <script src="journey-api.js" defer></script>
+  <script src="dashboard.js" defer></script>
+  <script src="admin-auth.js" defer></script>
+</head>
+<body>
+  <main id="login-view">
+    <aside class="landscape" aria-label="行则将至">
+      <div class="wordmark">ZYS</div>
+      <div class="inscription">
+        <p lang="en" class="kicker">MY JOURNEY</p>
+        <p>路虽远，行则将至。</p>
+      </div>
+    </aside>
+    <section class="access" aria-labelledby="login-title">
+      <a href="index.html" class="return">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+        返回首页
+      </a>
+      <div class="entry">
+        <p class="kicker" lang="en">SITE ADMIN</p>
+        <h1 id="login-title">管理员登录</h1>
+        <p class="intro">通过邮件验证管理权限。</p>
+        <form id="login-form" method="post">
+          <label for="admin-email">管理员邮箱</label>
+          <input id="admin-email" type="email" name="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required maxlength="254" placeholder="请输入邮箱地址">
+          <button id="send-link" type="submit">发送登录邮件</button>
+        </form>
+        <div id="verify-slot" hidden></div>
+        <p id="login-status" class="notice" role="status"></p>
+        <noscript>请启用 JavaScript 后登录。</noscript>
+      </div>
+      <p class="signature">行则将至 <span aria-hidden="true">/</span> 张益硕</p>
+    </section>
+  </main>
+
+  <div id="admin-view" hidden>
+    <header class="site-head">
+      <div class="limit">
+        <a class="wordmark" href="index.html" aria-label="ZYS 返回首页"><img src="mark.svg" width="32" height="32" alt="">ZYS</a>
+        <a href="index.html">返回首页</a>
+        <button id="sign-out" type="button">退出登录</button>
+      </div>
+    </header>
+    <main class="limit dashboard">
+      <header class="dash-title">
+        <div>
+          <p class="kicker" lang="en">MY JOURNEY</p>
+          <h1 tabindex="-1" id="dashboard-title">网站管理</h1>
+        </div>
+        <div class="tools">
+          <p id="as-of"></p>
+          <button id="refresh" type="button" class="outline">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4v6h-6M3 20v-6h6M4 9a8.5 8.5 0 0 1 14-3l3 4M20 15a8.5 8.5 0 0 1-14 3l-3-4"/></svg>
+            刷新
+          </button>
+        </div>
+      </header>
+      <p id="admin-status" role="status" class="notice"></p>
+      <dl class="metrics panel">
+        <div><dt>累计访客 <small>UV</small></dt><dd id="uv"></dd></div>
+        <div><dt>累计浏览量 <small>PV</small></dt><dd id="pv"></dd></div>
+        <div><dt>今日访客</dt><dd id="today-uv"></dd></div>
+        <div><dt>今日浏览量</dt><dd id="today-pv"></dd></div>
+        <div><dt><i class="pulse"></i>近 5 分钟在线</dt><dd id="online"></dd></div>
+      </dl>
+      <section class="panel" aria-labelledby="trend-head">
+        <div class="line">
+          <h2 id="trend-head">每日访问趋势</h2>
+          <div class="switch" role="group" aria-label="趋势时间范围">
+            <button type="button" data-days="7" aria-pressed="true">近 7 天</button>
+            <button type="button" data-days="30" aria-pressed="false">近 30 天</button>
+          </div>
+        </div>
+        <div class="legend"><span>访客数</span><span>浏览量</span></div>
+        <div id="trend-chart"></div>
+        <details id="chart-table">
+          <summary>查看每日数据</summary>
+          <table><thead><tr><th scope="col">日期</th><th scope="col">访客数</th><th scope="col">浏览量</th></tr></thead><tbody id="trend-rows"></tbody></table>
+        </details>
+      </section>
+      <div class="pair">
+        <section class="panel" aria-labelledby="pages-head">
+          <div class="line"><h2 id="pages-head">页面排行</h2><small>累计浏览量</small></div>
+          <ol id="pages" class="rank"></ol>
+        </section>
+        <section class="panel" aria-labelledby="devices-head">
+          <div class="line"><h2 id="devices-head">设备类型</h2><small>累计浏览量占比</small></div>
+          <div id="devices"></div>
+        </section>
+      </div>
+      <p class="definition">按北京时间统计。访客按浏览器标识估算，同一人使用多个浏览器可能重复计入。设备类型为浏览器估算值。</p>
+      <section class="panel" aria-labelledby="messages-head" id="guestbook">
+        <div class="line">
+          <h2 id="messages-head" tabindex="-1">留言管理 <small id="message-total"></small></h2>
+          <a href="future.html#guestbook-title" target="_blank" rel="noopener">打开留言墙 ↗</a>
+        </div>
+        <p role="status" class="notice" id="message-state"></p>
+        <ol id="messages"></ol>
+        <nav id="pagination" aria-label="留言翻页" hidden>
+          <button type="button" class="outline" id="previous">上一页</button>
+          <span id="page"></span>
+          <button type="button" class="outline" id="next">下一页</button>
+        </nav>
+      </section>
+    </main>
+
+    <dialog id="confirm-delete" aria-labelledby="delete-title" aria-describedby="delete-description">
+      <h2 id="delete-title">删除这条留言？</h2>
+      <blockquote id="delete-preview"></blockquote>
+      <p id="delete-description">删除后，公开留言墙也会移除这条留言。此操作无法撤销。</p>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-delete" class="outline" autofocus>取消</button>
+        <button type="button" id="delete-message" class="danger">确认删除</button>
+      </div>
+    </dialog>
+  </div>
+</body>
+</html>
