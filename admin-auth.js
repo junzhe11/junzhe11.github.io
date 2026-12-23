@@ -19,7 +19,7 @@
     return;
   }
   let token = null, expires = 0, expiryTimer, waitTimer;
-  const sessionKey = "journey.owner.tab.v1";
+  const sessionKey = "journey.owner.tab.journey-web";
   function forget(reason) {
     clearTimeout(expiryTimer);
     token = null;
@@ -124,7 +124,7 @@
     const summary = document.createElement("summary");
     summary.textContent = "已有邮件？验证登录";
     const explanation = document.createElement("p");
-    explanation.textContent = "可输入邮件中的验证码。若收到的是按钮，请复制按钮的链接地址，在此验证。仅接受本站 Supabase 签发的原始链接，请勿分享。";
+    explanation.textContent = "请点击最新邮件中的登录按钮，直接进入本站管理后台。也可复制未使用的原始链接或输入邮件验证码，在这里验证。请勿分享登录凭证。";
     const verify = document.createElement("form");
     verify.method = "post";
     const label = document.createElement("label");
@@ -187,7 +187,7 @@
     info.textContent="正在申请登录邮件…";
     try {
       await api.auth("otp",{email:owner,create_user:true});
-      info.textContent="请查看收件箱和垃圾邮件。登录凭证仅限使用一次。";
+      info.textContent="请打开最新邮件，点击按钮进入管理后台。若未收到，请检查垃圾邮件。";
       const step=slot.contains(details) ? details : offerVerification(owner);
       step.open=true;
       waitTimer=setTimeout(()=>{if(!token) send.disabled=false;},61000);

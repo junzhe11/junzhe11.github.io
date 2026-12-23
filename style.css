@@ -987,6 +987,24 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .messages h3 { font-size: 18px; font-weight: 500; }
 .messages p { white-space: pre-wrap; margin: 10px 0; color: var(--body); line-height: 1.9; }
 .messages time { display: block; }
+#wall-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  margin-top: 24px;
+  padding-top: 12px;
+  border-top: 1px solid #bfd2df;
+  font-size: 14px;
+  color: #48677f;
+  font-variant-numeric: tabular-nums;
+}
+#wall-pager button { min-height: 44px; gap: 4px; color: #285a7f; }
+#wall-pager button:disabled { color: #72889a; }
+#wall-pager button:hover:not(:disabled) { color: #105e98; text-decoration: underline; }
+#wall-pager .glyph { width: 15px; height: 15px; }
+#wall-page { flex: 1; min-width: 60px; text-align: center; overflow-wrap: anywhere; }
 
 /* 字体子集只用于包含完整字形的标题，其他宋体标题统一取系统字体。 */
 .name, .motto, .intro h2, .profile h2, .last-words { font-family: ZysTravel, var(--song); }

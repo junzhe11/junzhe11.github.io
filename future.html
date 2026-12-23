@@ -6,14 +6,14 @@
   <meta name="description" content="写给未来自己的一封信，关于我想成为的工程师、还在学习的事，以及想对自己说的四个字。">
   <title>写给未来 · 行则将至 | 张益硕</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=journey-web1">
   <link rel="stylesheet" href="responsive.css">
   <link rel="stylesheet" href="visitors.css">
   <script src="main.js" defer></script>
   <script src="music.js" defer></script>
   <script src="gallery.js" defer></script>
-  <script src="message.js" defer></script>
-  <script src="journey-api.js" defer></script>
+  <script src="message.js?v=journey-web1" defer></script>
+  <script src="journey-api.js?v=journey-web1" defer></script>
   <script src="visitors.js" defer></script>
   <script src="navigation.js" defer></script>
 </head>
@@ -105,8 +105,16 @@
             <p id="message-status" role="status"></p>
           </form>
           <p id="wall-state" role="status"></p>
-          <ol class="messages" aria-label="公开留言，按时间倒序"></ol>
-          <button type="button" class="text-link" id="wall-more" hidden>查看更多留言</button>
+          <ol class="messages" id="wall-list" tabindex="-1" aria-label="公开留言，按时间倒序"></ol>
+          <nav id="wall-pager" aria-label="公开留言分页" hidden>
+            <button type="button" id="wall-prev" aria-controls="wall-list" disabled>
+              <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>上一页
+            </button>
+            <span id="wall-page" role="status" aria-atomic="true"></span>
+            <button type="button" id="wall-next" aria-controls="wall-list" disabled>
+              下一页<svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </nav>
           <details id="local-history" hidden>
             <summary class="text-link">此浏览器里的旧留言（仅自己可见）</summary>
             <p>旧留言没有上传。想公开哪条，请复制到上方，确认后再提交。</p>

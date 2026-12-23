@@ -1,8 +1,8 @@
 // 公开的项目地址和发布密钥。访问权限由数据库角色及站主会话决定。
 (() => {
   "use strict";
-  const base = "https://yecpoqnqdpctdncdjvlj.supabase.co";
-  const apikey = "sb_publishable_UfPqAQYwhQWDglgDesXkiw_WYumilHo";
+  const base = "https://prmkmtpfsypvyhfypltn.supabase.co";
+  const apikey = "sb_publishable_BS4RTW2JcevZKo4hsj2ekw_JvUpiBrf";
   async function send(path, body, token) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
@@ -38,5 +38,5 @@
     if (!Object.hasOwn(endpoints, method)) throw new Error("无此接口");
     return send("/auth/v1" + endpoints[method], data, token);
   };
-  window.JourneyAPI = Object.freeze({rpc,auth,base});
+  window.JourneyAPI = Object.freeze({rpc,auth,base,apikey});
 })();
